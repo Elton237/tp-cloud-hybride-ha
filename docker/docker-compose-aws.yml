@@ -1,0 +1,20 @@
+services:
+  db_local:
+    image: postgres:15
+    environment:
+      - POSTGRES_USER=odoo
+      - POSTGRES_PASSWORD=odoo_local_pass
+      - POSTGRES_DB=postgres
+    ports:
+      - "5432:5432" # Important pour la réplication
+
+  odoo_local:
+    image: odoo:17
+    depends_on:
+      - db_local
+    ports:
+      - "8069:8069"
+    environment:
+      - HOST=db_local
+      - USER=odoo
+      - PASSWORD=odoo_local_pass

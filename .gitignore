@@ -1,0 +1,24 @@
+# Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfstate.lock.info
+.terraform.lock.hcl
+crash.log
+
+# Secrets — NE JAMAIS pousser
+*.pem
+*.key
+*.env
+
+# Filestore Odoo — trop lourd et inutile sur Git
+docker/filestore/
+docker/filestore.tar.gz
+docker/odoo_data/
+
+# Lambda zip — régénérable
+modules/lambda/lambda.zip
+
+# OS
+.DS_Store
+Thumbs.db

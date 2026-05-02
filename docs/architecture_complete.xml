@@ -1,0 +1,150 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.0 Chrome/140.0.7339.249 Electron/38.7.2 Safari/537.36" version="29.3.0">
+  <diagram id="3ShsHQq_1GEir0-jFAo2" name="Page-1">
+    <mxGraphModel dx="1500" dy="634" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="internet" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=12;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🌐 Internet / Users&lt;br&gt;HTTPS | UDP 1194 (VPN)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="280" x="627" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="alb" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;⚖️ Application Load Balancer (ALB)&lt;br&gt;odoo-alb | Multi-AZ | port 80/443&lt;br&gt;Health check: /web/health:8069&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="580" x="477" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="e_int_alb" edge="1" parent="1" source="internet" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#82b366;strokeWidth=2;fontStyle=1;" target="alb" value="HTTPS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#147EBA;fillColor=#E6F2F8;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontStyle=1;fontSize=12;" value="AWS VPC — vpc-0eb214d416c9df2d3 | 10.0.0.0/16&#xa;région : us-east-1" vertex="1">
+          <mxGeometry height="560" width="1454" x="40" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="az1_pub" parent="vpc" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#1A9C3E;fillColor=#E9F3E6;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontStyle=1;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;AZ us-east-1a — Public Subnet&lt;br&gt;subnet-0531df856ab2d4001 | 10.0.1.0/24&lt;/font&gt;" vertex="1">
+          <mxGeometry height="490" width="420" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2_az1" parent="az1_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🖥️ EC2 Instance&lt;br&gt;i-02be61617c6f98e6d&lt;br&gt;IP Publique: 44.200.239.46&lt;br&gt;Auto Scaling Group&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="30" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pritunl_az1" parent="az1_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🔐 Pritunl VPN Server&lt;br&gt;tun1: 10.34.68.1&lt;br&gt;UDP 1194 | HTTPS 443&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="360" x="30" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="odoo_primary" parent="az1_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🐳 Docker: Odoo 17 (Primary)&lt;br&gt;Container: odoo_primary&lt;br&gt;port 8069 | db: odoo&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="360" x="30" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="pg_primary" parent="az1_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🐳 Docker: PostgreSQL 15 (Primary)&lt;br&gt;Container: pg_primary&lt;br&gt;wal_level=replica | port 5432&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="360" x="30" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="lambda" parent="az1_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;⚡ AWS Lambda&lt;br&gt;Traitement asynchrone / événementiel&lt;br&gt;Trigger: S3 / RDS events&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="360" x="30" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="az1b_pub" parent="vpc" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_availability_zone;strokeColor=#993C1D;fillColor=#F8EDEC;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontStyle=1;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;AZ us-east-1b — Public Subnet&lt;br&gt;subnet-0ff9c09a2d43d0752 | 10.0.2.0/24&lt;/font&gt;" vertex="1">
+          <mxGeometry height="490" width="420" x="490" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2_az2" parent="az1b_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🖥️ EC2 Instance&lt;br&gt;i-0e1ef15938787e5db&lt;br&gt;IP Publique: 54.174.178.156&lt;br&gt;Auto Scaling Group&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="360" x="30" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="pritunl_az2" parent="az1b_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🔐 Pritunl VPN Standby&lt;br&gt;AZ de secours&lt;br&gt;UDP 1194&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="360" x="30" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="odoo_standby" parent="az1b_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🐳 Docker: Odoo 17 (Standby)&lt;br&gt;Container: odoo_standby&lt;br&gt;port 8069&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="360" x="30" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="rds" parent="az1b_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAECE7;strokeColor=#993C1D;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🗄️ Amazon RDS Multi-AZ&lt;br&gt;PostgreSQL — Replica automatique&lt;br&gt;Failover auto &amp;lt; 60s | Private Subnet&lt;/font&gt;" vertex="1">
+          <mxGeometry height="70" width="360" x="30" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="az1b_pub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🪣 Amazon S3 Bucket&lt;br&gt;Filestore Odoo | Backups BDD&lt;br&gt;Durabilité 99.999999999%&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="360" x="30" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="sg" parent="vpc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🛡️ Security Group: pritunl-instance-sg&lt;br&gt;Inbound: SSH 22 | HTTPS 443 | UDP 1194 | PostgreSQL 5432 (10.0.0.0/8) | Odoo 8069&lt;/font&gt;" vertex="1">
+          <mxGeometry height="40" width="880" x="30" y="555" as="geometry" />
+        </mxCell>
+        <mxCell id="terraform" parent="vpc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8D5F5;strokeColor=#9673a6;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🏗️ Terraform (IaC)&lt;br&gt;modules: vpc | ec2 | rds | s3 | lambda | alb&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="460" x="960" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rds_failover" edge="1" parent="vpc" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#E24B4A;strokeWidth=2;fontColor=#A32D2D;fontStyle=1;dashed=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="Failover auto">
+          <mxGeometry relative="1" x="0.2381" y="-20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="470" y="400" />
+              <mxPoint x="140" y="400" />
+            </Array>
+            <mxPoint x="520" y="405" as="sourcePoint" />
+            <mxPoint x="420" y="400" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_alb_az1" edge="1" parent="1" source="alb" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#82b366;strokeWidth=2;" target="ec2_az1" value="distribute">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_alb_az2" edge="1" parent="1" source="alb" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#82b366;strokeWidth=2;" target="ec2_az2" value="distribute">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_pg_rds" edge="1" parent="1" source="pg_primary" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1A9C3E;strokeWidth=2;fontColor=#1A9C3E;fontStyle=1;" target="rds" value="WAL replication">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_lambda_s3" edge="1" parent="1" source="lambda" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#d6b656;strokeWidth=1;dashed=1;" target="s3" value="trigger / store">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vpn_tunnel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;dashed=1;fontStyle=1;fontSize=12;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🔒 Tunnel VPN Pritunl — Chiffré&lt;br&gt;10.34.68.1 (AWS EC2) ←——— WAL Streaming Async ———→ 10.34.68.2 (Local Windows)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="55" width="1454" x="50" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="local_net" parent="1" style="points=[[0,0],[0.25,0],[0.5,0],[0.75,0],[1,0],[1,0.25],[1,0.5],[1,0.75],[1,1],[0.75,1],[0.5,1],[0.25,1],[0,1],[0,0.75],[0,0.5],[0,0.25]];shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_corporate_data_center;strokeColor=#993C1D;fillColor=#F8EDEC;verticalLabelPosition=top;verticalAlign=bottom;align=center;html=1;fontStyle=1;fontSize=12;" value="🏠 Réseau Local — Machine Windows (DESKTOP-7E2NCFV)&#xa;Pritunl Client | IP VPN: 10.34.68.2 | Docker Desktop" vertex="1">
+          <mxGeometry height="180" width="1454" x="40" y="1100" as="geometry" />
+        </mxCell>
+        <mxCell id="pritunl_client" parent="local_net" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🔐 Pritunl VPN Client&lt;br&gt;Client Address: 10.34.68.2&lt;br&gt;Server: 44.200.239.46&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="30" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="pg_replica_local" parent="local_net" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🐳 Docker: PostgreSQL 15 (Replica)&lt;br&gt;Container: pg_replica&lt;br&gt;hot_standby=on | port 5433&lt;br&gt;Données read-only&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="350" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="odoo_local" parent="local_net" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🐳 Docker: Odoo 17 (Local)&lt;br&gt;Container: odoo_replica&lt;br&gt;port 8069 | db → Primary AWS&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="670" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="dbeaver" parent="local_net" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;fontSize=11;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;🖥️ DBeaver&lt;br&gt;Accès graphique BDD&lt;br&gt;Primary (5432) + Replica (5433)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="990" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="filestore_sync" parent="local_net" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontSize=10;dashed=1;" value="&lt;font style=&quot;color: rgb(0, 0, 0);&quot;&gt;📁 Filestore Sync&lt;br&gt;python3 -m http.server 8888&lt;br&gt;curl download → /var/lib/odoo/filestore&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="110" x="1310" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e_vpn1" edge="1" parent="1" source="pritunl_az1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#d6b656;strokeWidth=2;dashed=1;" target="vpn_tunnel" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="280" y="860" />
+              <mxPoint x="777" y="860" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dz3UE3RLUMW3pyJi9uj2-1" connectable="0" parent="e_vpn1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="Text" vertex="1">
+          <mxGeometry relative="1" x="-0.5448" y="3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_vpn2" edge="1" parent="1" source="vpn_tunnel" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#d6b656;strokeWidth=2;dashed=1;" target="pritunl_client" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_wal_local" edge="1" parent="1" source="pg_primary" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#1A9C3E;strokeWidth=2;fontColor=#085041;fontStyle=1;dashed=1;" target="pg_replica_local" value="WAL streaming async">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="990" />
+              <mxPoint x="530" y="990" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_promote" edge="1" parent="1" source="pg_replica_local" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#E24B4A;strokeWidth=2;fontColor=#A32D2D;fontStyle=1;dashed=1;" target="pg_primary" value="pg_promote()&#xa;si Primary tombe">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="490" y="1000" />
+              <mxPoint x="490" y="500" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_odoo_local_pg" edge="1" parent="1" source="odoo_local" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#9673a6;strokeWidth=1;fontStyle=2;dashed=1;" target="pg_primary" value="écritures via VPN">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="1190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_s3_filestore" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#888780;strokeWidth=1;dashed=1;" target="filestore_sync" value="sync filestore">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
